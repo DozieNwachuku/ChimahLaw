@@ -1,0 +1,67 @@
+{
+    "users": {
+        "hr_manager": [
+            "3069",
+            "manager",
+            false
+        ],
+        "staff": [
+            "ST2026",
+            "staff",
+            true
+        ]
+    },
+    "staff_records": {
+        "MGR-01": {
+            "name": "hr_manager",
+            "hourly_rate": 50.0,
+            "role": "Manager",
+            "status": "Active",
+            "termination_date": null,
+            "deductions": {
+                "child_support": 0.0,
+                "401k": 0.0,
+                "other": 0.0
+            },
+            "hours_logged": 0.0,
+            "current_clock_in": null,
+            "address": "100 Law Firm Way",
+            "city": "Washington",
+            "state": "DC",
+            "zip_code": "20001",
+            "ssn": "000-00-0000",
+            "email": "manager@chimahlaw.com",
+            "phone": "202-555-0143",
+            "dob": "1985-05-15",
+            "race": "Not Specified",
+            "place_of_birth": "Washington DC, USA",
+            "is_citizen": "Yes"
+        },
+        "STF-01": {
+            "name": "staff",
+            "hourly_rate": 25.0,
+            "role": "Paralegal",
+            "status": "Active",
+            "termination_date": null,
+            "deductions": {
+                "child_support": 0.0,
+                "401k": 0.0,
+                "other": 0.0
+            },
+            "hours_logged": 0.0,
+            "current_clock_in": null,
+            "address": "200 Legal Ave",
+            "city": "Alexandria",
+            "state": "VA",
+            "zip_code": "22301",
+            "ssn": "000-00-1111",
+            "email": "staff@chimahlaw.com",
+            "phone": "703-555-0199",
+            "dob": "1994-11-22",
+            "race": "Not Specified",
+            "place_of_birth": "Richmond VA, USA",
+            "is_citizen": "Yes"
+        }
+    },
+    "processed_payroll": []
+}
