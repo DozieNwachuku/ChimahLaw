@@ -63,5 +63,82 @@
             "is_citizen": "Yes"
         }
     },
-    "processed_payroll": []
+    "processed_payroll": [
+        {
+            "run_id": "PR-20260609211244",
+            "timestamp": "2026-06-09 21:12:44",
+            "total_gross": 0.0,
+            "total_net": 0.0,
+            "breakdown": [
+                {
+                    "id": "MGR-01",
+                    "name": "hr_manager",
+                    "hours": 0.0,
+                    "reg_pay": 0.0,
+                    "ot_pay": 0.0,
+                    "gross_pay": 0.0,
+                    "fed_tax": 0.0,
+                    "state_tax": 0.0,
+                    "child_support": 0.0,
+                    "401k": 0.0,
+                    "other_deductions": 0.0,
+                    "total_deductions": 0.0,
+                    "net_pay": 0.0
+                },
+                {
+                    "id": "STF-01",
+                    "name": "staff",
+                    "hours": 0.0,
+                    "reg_pay": 0.0,
+                    "ot_pay": 0.0,
+                    "gross_pay": 0.0,
+                    "fed_tax": 0.0,
+                    "state_tax": 0.0,
+                    "child_support": 0.0,
+                    "401k": 0.0,
+                    "other_deductions": 0.0,
+                    "total_deductions": 0.0,
+                    "net_pay": 0.0
+                }
+            ]
+        },
+        {
+            "run_id": "PR-20260609211518",
+            "timestamp": "2026-06-09 21:15:18",
+            "total_gross": 0.0,
+            "total_net": 0.0,
+            "breakdown": [
+                {
+                    "id": "MGR-01",
+                    "name": "hr_manager",
+                    "hours": 0.0,
+                    "reg_pay": 0.0,
+                    "ot_pay": 0.0,
+                    "gross_pay": 0.0,
+                    "fed_tax": 0.0,
+                    "state_tax": 0.0,
+                    "child_support": 0.0,
+                    "401k": 0.0,
+                    "other_deductions": 0.0,
+                    "total_deductions": 0.0,
+                    "net_pay": 0.0
+                },
+                {
+                    "id": "STF-01",
+                    "name": "staff",
+                    "hours": 0.0,
+                    "reg_pay": 0.0,
+                    "ot_pay": 0.0,
+                    "gross_pay": 0.0,
+                    "fed_tax": 0.0,
+                    "state_tax": 0.0,
+                    "child_support": 0.0,
+                    "401k": 0.0,
+                    "other_deductions": 0.0,
+                    "total_deductions": 0.0,
+                    "net_pay": 0.0
+                }
+            ]
+        }
+    ]
 }

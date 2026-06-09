@@ -196,7 +196,7 @@ class StaffManagementSystem:
         else:
             print("[Error] Invalid option selected.")
 
-    def calculate_payroll(self, hourly_rate, hours_worked, deductions):
+    def calculate_payroll(self, hourly_rate, hours_worked, deductions, bonus=0.0):
         """Calculates pay components and applies 25% total federal/state tax breakdown."""
         REGULAR_CAP = 40.0
         OVERTIME_MULTIPLIER = 1.5
@@ -209,9 +209,10 @@ class StaffManagementSystem:
             overtime_hours = hours_worked - REGULAR_CAP
             overtime_pay = overtime_hours * (hourly_rate * OVERTIME_MULTIPLIER)
             
-        gross_pay = regular_pay + overtime_pay
+        # Total baseline earnings plus structural discretionary bonus additions
+        gross_pay = regular_pay + overtime_pay + bonus
         
-        # Structural 25% government tax breakdown calculations
+        # Structural 25% government tax breakdown calculations evaluated on total gross base
         fed_tax = gross_pay * 0.15   # 15% Federal Income Tax
         state_tax = gross_pay * 0.10 # 10% State Income Tax
         gov_taxes = fed_tax + state_tax
@@ -284,14 +285,27 @@ class StaffManagementSystem:
             if emp.get("current_clock_in"):
                 print(f"[ALERT] {emp['name']} (ID: {emp_id}) is currently clocked in. Missing clock-out punch.")
 
+            # Management input loop to process discretionary bonuses per cycle
+            bonus_amount = 0.0
+            add_bonus = input(f"Would you like to issue a discretionary payroll bonus for {emp['name']} (ID: {emp_id})? (yes/no): ").strip().lower()
+            if add_bonus in ['yes', 'y']:
+                try:
+                    bonus_amount = float(input(f"   Enter bonus processing amount ($): "))
+                    if bonus_amount < 0:
+                        print("   [Warning] Negative input treated as $0.00 baseline value.")
+                        bonus_amount = 0.0
+                except ValueError:
+                    print("   [Error] Invalid entries. Applied default baseline of $0.00 bonus configuration.")
+                    bonus_amount = 0.0
+
             deductions = emp.get("deductions", {"child_support": 0.0, "401k": 0.0, "other": 0.0})
-            reg, ot, gross, fed_tax, state_tax, total_ded, net = self.calculate_payroll(emp["hourly_rate"], hours, deductions)
+            reg, ot, gross, fed_tax, state_tax, total_ded, net = self.calculate_payroll(emp["hourly_rate"], hours, deductions, bonus=bonus_amount)
             
             total_company_gross += gross
             total_company_net += net
             
             report_entries.append({
-                "id": emp_id, "name": emp["name"], "hours": hours, "reg_pay": reg, "ot_pay": ot, "gross_pay": gross,
+                "id": emp_id, "name": emp["name"], "hours": hours, "reg_pay": reg, "ot_pay": ot, "bonus_applied": bonus_amount, "gross_pay": gross,
                 "fed_tax": fed_tax, "state_tax": state_tax,
                 "child_support": deductions.get("child_support", 0.0), "401k": deductions.get("401k", 0.0),
                 "other_deductions": deductions.get("other", 0.0), "total_deductions": total_ded, "net_pay": net
@@ -316,6 +330,7 @@ class StaffManagementSystem:
             print(f"  └─ Total Logged Hours: {entry['hours']:.2f} hrs")
             print(f"  └─ Regular Pay:        ${entry['reg_pay']:.2f}")
             print(f"  └─ Overtime Pay (1.5x):${entry['ot_pay']:.2f}")
+            print(f"  └─ Discretionary Bonus:${entry['bonus_applied']:.2f}")
             print(f"  └─ Gross Total:        ${entry['gross_pay']:.2f}")
             print(f"  └─ Deductions Applied:")
             print(f"       ├─ Federal Tax (15%):  ${entry['fed_tax']:.2f}")
@@ -441,6 +456,7 @@ class StaffManagementSystem:
         race = input("Race/Ethnicity: ").strip()
         place_of_birth = input("Place of Birth (City/State/Country): ").strip()
         
+        # Citizenship Check
         citizen_input = input("Is this person a US Citizen? (yes/no): ").lower().strip()
         is_citizen = "Yes" if citizen_input in ["yes", "y"] else "No"
 
