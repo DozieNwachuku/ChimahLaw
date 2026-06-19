@@ -23,7 +23,7 @@
                 "401k": 0.0,
                 "other": 0.0
             },
-            "hours_logged": 0.0,
+            "hours_logged": 0.0190902825,
             "current_clock_in": null,
             "address": "100 Law Firm Way",
             "city": "Washington",
@@ -129,6 +129,126 @@
                     "hours": 0.0,
                     "reg_pay": 0.0,
                     "ot_pay": 0.0,
+                    "gross_pay": 0.0,
+                    "fed_tax": 0.0,
+                    "state_tax": 0.0,
+                    "child_support": 0.0,
+                    "401k": 0.0,
+                    "other_deductions": 0.0,
+                    "total_deductions": 0.0,
+                    "net_pay": 0.0
+                }
+            ]
+        },
+        {
+            "run_id": "PR-20260615145331",
+            "timestamp": "2026-06-15 14:53:00",
+            "total_gross": 3000.0,
+            "total_net": 2250.0,
+            "breakdown": [
+                {
+                    "id": "MGR-01",
+                    "name": "hr_manager",
+                    "hours": 0.0,
+                    "reg_pay": 0.0,
+                    "ot_pay": 0.0,
+                    "bonus_applied": 2000.0,
+                    "gross_pay": 2000.0,
+                    "fed_tax": 300.0,
+                    "state_tax": 200.0,
+                    "child_support": 0.0,
+                    "401k": 0.0,
+                    "other_deductions": 0.0,
+                    "total_deductions": 500.0,
+                    "net_pay": 1500.0
+                },
+                {
+                    "id": "STF-01",
+                    "name": "staff",
+                    "hours": 0.0,
+                    "reg_pay": 0.0,
+                    "ot_pay": 0.0,
+                    "bonus_applied": 1000.0,
+                    "gross_pay": 1000.0,
+                    "fed_tax": 150.0,
+                    "state_tax": 100.0,
+                    "child_support": 0.0,
+                    "401k": 0.0,
+                    "other_deductions": 0.0,
+                    "total_deductions": 250.0,
+                    "net_pay": 750.0
+                }
+            ]
+        },
+        {
+            "run_id": "PR-20260615145346",
+            "timestamp": "2026-06-15 14:53:36",
+            "total_gross": 0.0,
+            "total_net": 0.0,
+            "breakdown": [
+                {
+                    "id": "MGR-01",
+                    "name": "hr_manager",
+                    "hours": 0.0,
+                    "reg_pay": 0.0,
+                    "ot_pay": 0.0,
+                    "bonus_applied": 0.0,
+                    "gross_pay": 0.0,
+                    "fed_tax": 0.0,
+                    "state_tax": 0.0,
+                    "child_support": 0.0,
+                    "401k": 0.0,
+                    "other_deductions": 0.0,
+                    "total_deductions": 0.0,
+                    "net_pay": 0.0
+                },
+                {
+                    "id": "STF-01",
+                    "name": "staff",
+                    "hours": 0.0,
+                    "reg_pay": 0.0,
+                    "ot_pay": 0.0,
+                    "bonus_applied": 0.0,
+                    "gross_pay": 0.0,
+                    "fed_tax": 0.0,
+                    "state_tax": 0.0,
+                    "child_support": 0.0,
+                    "401k": 0.0,
+                    "other_deductions": 0.0,
+                    "total_deductions": 0.0,
+                    "net_pay": 0.0
+                }
+            ]
+        },
+        {
+            "run_id": "PR-20260615145442",
+            "timestamp": "2026-06-15 14:54:35",
+            "total_gross": 0.0,
+            "total_net": 0.0,
+            "breakdown": [
+                {
+                    "id": "MGR-01",
+                    "name": "hr_manager",
+                    "hours": 0.0,
+                    "reg_pay": 0.0,
+                    "ot_pay": 0.0,
+                    "bonus_applied": 0.0,
+                    "gross_pay": 0.0,
+                    "fed_tax": 0.0,
+                    "state_tax": 0.0,
+                    "child_support": 0.0,
+                    "401k": 0.0,
+                    "other_deductions": 0.0,
+                    "total_deductions": 0.0,
+                    "net_pay": 0.0
+                },
+                {
+                    "id": "STF-01",
+                    "name": "staff",
+                    "hours": 0.0,
+                    "reg_pay": 0.0,
+                    "ot_pay": 0.0,
+                    "bonus_applied": 0.0,
                     "gross_pay": 0.0,
                     "fed_tax": 0.0,
                     "state_tax": 0.0,

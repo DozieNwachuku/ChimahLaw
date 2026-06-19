@@ -196,6 +196,43 @@ class StaffManagementSystem:
         else:
             print("[Error] Invalid option selected.")
 
+    def view_employee_hours_only(self, username, role):
+        """Allows employees to view their hours contextually or managers to check specific profiles."""
+        print("\n" + "="*45)
+        print("           VIEW TIME SHEET BALANCE            ")
+        print("="*45)
+        
+        target_id = None
+        
+        if role == "manager":
+            choice = input("Press ENTER to see your hours, or type an Employee ID: ").strip()
+            if choice:
+                target_id = choice
+        
+        # If no profile specified or user is standard staff, extract their direct linked data map
+        if not target_id:
+            for k, v in self.staff_records.items():
+                if v["name"].lower().replace(" ", "_") == username.lower():
+                    target_id = k
+                    break
+
+        if not target_id or target_id not in self.staff_records:
+            print("[Error] Target employee tracking match record not found.")
+            return
+
+        emp = self.staff_records[target_id]
+        print(f" Employee Name:  {emp['name']}")
+        print(f" Employee ID:    {target_id}")
+        print(f" Operational Role:{emp.get('role', 'Staff').upper()}")
+        print("-" * 45)
+        print(f" Current Accrued Hours: {emp.get('hours_logged', 0.0):.2f} hrs")
+        
+        if emp.get("current_clock_in"):
+            print(f" Status:               ● WORKING (Clocked in since: {emp['current_clock_in']})")
+        else:
+            print(f" Status:               ⚪ NOT CLOCKED IN")
+        print("="*45)
+
     def calculate_payroll(self, hourly_rate, hours_worked, deductions, bonus=0.0):
         """Calculates pay components and applies 25% total federal/state tax breakdown."""
         REGULAR_CAP = 40.0
@@ -512,16 +549,17 @@ class StaffManagementSystem:
             print(f"\n===== SYSTEM PORTAL ({role.upper()}: {username}) =====")
             print("1. View All Employees")
             print("2. Punch Time Clock (Clock In / Out) ⏰")
-            print("3. View Processed Payroll History")
+            print("3. View Employee Logged Hours Only ⏳")
+            print("4. View Processed Payroll History")
             
             if role == "manager":
-                print("4. Run Bulk Payroll & Reset Time Sheets 💵")
-                print("5. Add New Employee Profile")
-                print("6. Edit Employee Role Tier Status")
-                print("7. Edit Employee Hours Logged ✏️")
-                print("8. Terminate Employee Record")
+                print("5. Run Bulk Payroll & Reset Time Sheets 💵")
+                print("6. Add New Employee Profile")
+                print("7. Edit Employee Role Tier Status")
+                print("8. Edit Employee Hours Logged ✏️")
+                print("9. Terminate Employee Record")
                 
-            print("9. Exit System")
+            print("10. Exit System")
             choice = input("Select an option: ").strip()
             
             if choice == "1":
@@ -529,18 +567,20 @@ class StaffManagementSystem:
             elif choice == "2":
                 self.punch_time_clock(username)
             elif choice == "3":
+                self.view_employee_hours_only(username, role)
+            elif choice == "4":
                 self.view_processed_payroll_history()
-            elif choice == "4" and role == "manager":
-                self.process_bulk_payroll_report()
             elif choice == "5" and role == "manager":
-                self.add_employee()
+                self.process_bulk_payroll_report()
             elif choice == "6" and role == "manager":
-                self.edit_employee_role()
+                self.add_employee()
             elif choice == "7" and role == "manager":
-                self.edit_employee_hours()
+                self.edit_employee_role()
             elif choice == "8" and role == "manager":
+                self.edit_employee_hours()
+            elif choice == "9" and role == "manager":
                 self.terminate_employee()
-            elif choice == "9" or (choice in ["4","5","6","7","8"] and role != "manager"):
+            elif choice == "10" or (choice in ["5","6","7","8","9"] and role != "manager"):
                 print("Safely disconnecting session. Goodbye.")
                 break
             else:
